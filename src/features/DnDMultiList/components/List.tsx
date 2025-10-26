@@ -4,6 +4,7 @@ import { DndContext, DragOverlay, pointerWithin } from "@dnd-kit/core";
 import { SortableContext } from "@dnd-kit/sortable";
 import { PlusIcon, ShuffleIcon, Trash2Icon } from "lucide-react";
 import { useId, useState } from "react";
+import { Flipper } from "react-flip-toolkit";
 import { Button } from "@/components/ui/button";
 import type { Item } from "@/types/item";
 import { shuffle } from "@/utils/shuffle";
@@ -89,50 +90,52 @@ export const List = () => {
         }}
       >
         <SortableContext items={items}>
-          <div
-            className="grid grid-flow-dense gap-8"
-            style={{
-              gridTemplateColumns: `repeat(${teamCount}, minmax(0, 1fr))`,
-            }}
-          >
-            {teams.map((team) => (
-              <div key={team} className="grid justify-center">
-                <div className="font-bold">チーム{team}</div>
-              </div>
-            ))}
+          <Flipper flipKey={items.map((item) => item.id).join(",")}>
+            <div
+              className="grid grid-flow-dense gap-8"
+              style={{
+                gridTemplateColumns: `repeat(${teamCount}, minmax(0, 1fr))`,
+              }}
+            >
+              {teams.map((team) => (
+                <div key={team} className="grid justify-center">
+                  <div className="font-bold">チーム{team}</div>
+                </div>
+              ))}
 
-            {items.map((item) => (
-              <div key={item.id} style={{ gridColumnStart: item.team + 1 }}>
-                <ListItem item={item} />
-              </div>
-            ))}
+              {items.map((item) => (
+                <div key={item.id} style={{ gridColumnStart: item.team + 1 }}>
+                  <ListItem item={item} disabledFlip={!!activeItemId} />
+                </div>
+              ))}
 
-            {teams.map((team) => (
-              <div
-                key={team}
-                className="grid justify-center"
-                style={{ gridColumnStart: team + 1 }}
-              >
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    setItems((items) => [
-                      ...items,
-                      {
-                        id: nextId,
-                        team,
-                        point: Math.floor(Math.random() * 100),
-                      },
-                    ]);
-                    setNextId((id) => id + 1);
-                  }}
+              {teams.map((team) => (
+                <div
+                  key={team}
+                  className="grid justify-center"
+                  style={{ gridColumnStart: team + 1 }}
                 >
-                  <PlusIcon />
-                  アイテム追加
-                </Button>
-              </div>
-            ))}
-          </div>
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setItems((items) => [
+                        ...items,
+                        {
+                          id: nextId,
+                          team,
+                          point: Math.floor(Math.random() * 100),
+                        },
+                      ]);
+                      setNextId((id) => id + 1);
+                    }}
+                  >
+                    <PlusIcon />
+                    アイテム追加
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </Flipper>
         </SortableContext>
 
         <DragOverlay>
