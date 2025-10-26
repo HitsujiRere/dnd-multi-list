@@ -27,7 +27,7 @@ export const ListItemView = ({ item, handlerProps }: ListItemProps) => {
         <GripVerticalIcon />
       </button>
 
-      <div className="wrap-break-word">{JSON.stringify(item)}</div>
+      <div className="wrap-anywhere">{JSON.stringify(item)}</div>
     </div>
   );
 };
